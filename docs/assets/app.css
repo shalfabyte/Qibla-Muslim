@@ -94,3 +94,7 @@ table.mt.evt td.day b{display:block;color:var(--text)}
   .dlbar{font-size:12px;gap:8px;padding:8px 10px}
   .dlbar .b{padding:5px 11px;font-size:12.5px}
 }
+
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:thin}
+.shots img{width:180px;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.09);flex:0 0 auto;background:#0b0d12}
+@media(max-width:560px){.shots img{width:150px}}
