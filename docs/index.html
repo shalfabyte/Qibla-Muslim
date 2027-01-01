@@ -229,7 +229,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
       <a href="privacy.html">سياسة الخصوصية</a>
     </div>
     <p class="copy">قبلة المسلم من شلفه بايت — استوديو لصناعة البرامج والمنصات والألعاب الإلكترونية.</p>
-    <p class="copy">© 2026 ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
+    <p class="copy">© <span data-year>2026</span> ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
 </footer>
 
@@ -300,6 +300,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
     .catch(function(){});
 })();
 </script>
+<script>(function(){var y=String(new Date().getFullYear());var e=document.querySelectorAll('[data-year]');for(var i=0;i<e.length;i++)e[i].textContent=y;})();</script>
 </body>
 </html>
 
