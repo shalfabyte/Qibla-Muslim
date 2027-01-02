@@ -229,7 +229,7 @@ ${ctaEnd()}
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
       <a href="https://github.com/shalfabyte/Qibla-Muslim">المستودع على جيت هاب</a>
     </div>
-    <p class="copy">© 2026 ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
+    <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
 </footer>
 
@@ -312,7 +312,7 @@ ${ctaEnd()}
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
       <a href="https://github.com/shalfabyte/Qibla-Muslim">المستودع على جيت هاب</a>
     </div>
-    <p class="copy">© 2026 ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
+    <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
 </footer>
 </body>
@@ -474,7 +474,7 @@ ${ctaEnd()}
       <a href="${root}privacy.html">سياسة الخصوصية</a>
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
     </div>
-    <p class="copy">© 2026 ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
+    <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
 </footer>
 </body>
