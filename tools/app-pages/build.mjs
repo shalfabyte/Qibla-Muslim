@@ -86,6 +86,9 @@ const FOOTER = up => `<footer>
       <a href="${up}events/">المناسبات</a>
       <a href="${up}ramadan/">رمضان</a>
       <a href="${up}privacy.html">سياسة الخصوصية</a>
+    
+      <a href="https://t.me/shalfa_byte" rel="noopener">تلجرام</a>
+      <a href="https://www.youtube.com/@shalfa_byte" rel="noopener">يوتيوب</a>
     </div>
     <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
@@ -266,7 +269,7 @@ function adhkarIndex() {
   </section>
   <section class="prose wrap">
     <h2>عن المحتوى</h2>
-    <p>الأذكار منقولة من كتاب <strong>حصن المسلم من أذكار الكتاب والسنة</strong> للشيخ سعيد بن علي بن وهف القحطاني، وكل ذكر مذكور جنبه تخريجه من المصدر (البخاري، مسلم، أبو داود، الترمذي، وغيره).</p>
+    <p>الأذكار منقولة من كتاب <strong>حصن المسلم من أذكار الكتاب والسنة</strong> للشيخ سعيد بن علي بن وهف القحطاني، وكل ذكر مذكور جنبه تخريجه (البخاري، مسلم، أبو داود، الترمذي، وغيره).</p>
     <p>النصوص منقولة كما هي من غير زيادة ولا تعديل، والتخريج مختصر من تخريج الكتاب نفسه.</p>
   </section>
   <script>
@@ -314,7 +317,7 @@ function adhkarPage(s, idx) {
   <section class="hero">
     <div class="wrap">
       <h1><span>${s.ar}</span></h1>
-      <p class="sub">${cnt(s.items.length)} من حصن المسلم، بتخريج كل ذكر من المصدر.</p>
+      <p class="sub">${s.sub || cnt(s.items.length) + " من حصن المسلم، بتخريج كل ذكر من المصدر."}</p>
     </div>
   </section>
   <section class="wrap">
@@ -323,7 +326,7 @@ function adhkarPage(s, idx) {
     </div>
   </section>
   <section class="prose wrap">
-    <p class="note">المصدر: ${adhkar.source}. النص منقول كما هو، والتخريج مختصر من تخريج الكتاب.</p>
+    <p class="note">${s.note || "المصدر: " + adhkar.source + ". النص منقول كما هو، والتخريج مختصر من تخريج الكتاب."}</p>
     <div class="chips"><a href="../">كل أبواب الأذكار</a>${nav}</div>
   </section>`;
   return shell({
@@ -357,8 +360,7 @@ function namesIndex() {
   <section class="prose wrap">
     <h2>عن القائمة</h2>
     <p>قال النبي ﷺ: «إن لله تسعةً وتسعين اسماً، مائةً إلا واحداً، من أحصاها دخل الجنة» — رواه البخاري (٢٧٣٦) ومسلم (٢٦٧٧).</p>
-    <p>العدد ثابت في الحديث، لكن تعيين الأسماء التسعة والتسعين بعينها مختلف فيه بين العلماء؛ فمنهم من سردها كما في رواية الترمذي (٣٥٠٧)، ومنهم من عدّ غيرها. والصفحات هنا مبنية على قائمة منصة «حُسنى» المبنية على الكتاب والسنة، وكل اسم بدليله.</p>
-    <p>المعاني والأدلة منقولة من منصة HUSNA حُسنى بترخيص CC BY 4.0، مع ذكر رابط الاسم الأصلي في كل صفحة.</p>
+    <p>العدد ثابت في الحديث، لكن تعيين الأسماء التسعة والتسعين بعينها مختلف فيه بين العلماء؛ فمنهم من سردها كما في رواية الترمذي (٣٥٠٧)، ومنهم من عدّ غيرها. والصفحات هنا تجمع بين القائمة المشهورة وبين شرح كل اسم ودليله من القرآن والسنة.</p>
   </section>`;
   return shell({
     up: '../',
@@ -373,10 +375,10 @@ function namePage(n, idx) {
   const prev = NAMES[idx - 1], next = NAMES[idx + 1];
   const quran = n.quran.length
     ? `<ul class="refs">${n.quran.map(r => `<li><span class="src">﴿${r.text}﴾</span><span class="loc">${r.surah} — الآية ${ar(r.ayah)}</span></li>`).join('')}</ul>`
-    : '<p class="note">لم يُذكر لهذا الاسم شاهد قرآني في المصدر.</p>';
+    : '<p class="note">لم يُذكر لهذا الاسم شاهد قرآني.</p>';
   const hadith = n.hadith.length
     ? `<ul class="refs">${n.hadith.map(h => `<li><span class="src">«${h.text}»</span><span class="loc">${h.source || ''}</span></li>`).join('')}</ul>`
-    : '<p class="note">لم يُذكر لهذا الاسم حديث في المصدر.</p>';
+    : '<p class="note">لم يُذكر لهذا الاسم حديث.</p>';
   const quotes = (n.scholars || []).filter(s => (s.quote || s.text || '').trim());
   const scholars = quotes.length
     ? `<h2>من كلام العلماء</h2>${quotes.map(s => `<blockquote>${s.quote || s.text}<cite>${s.name || ''}</cite></blockquote>`).join('')}`
@@ -412,8 +414,6 @@ function namePage(n, idx) {
     ${scholars ? `<article class="card">${scholars}</article>` : ''}
   </section>
   <section class="prose wrap">
-    <p class="note">المصدر: ${namesData.source} — بترخيص CC BY 4.0.</p>
-    <p class="note" dir="ltr"><a href="${n.url}" rel="nofollow noopener" target="_blank">${n.url}</a></p>
     <div class="chips"><a href="../">كل الأسماء</a>${nav}</div>
   </section>`;
   return shell({
