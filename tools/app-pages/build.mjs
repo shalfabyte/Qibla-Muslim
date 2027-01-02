@@ -87,7 +87,7 @@ const FOOTER = up => `<footer>
       <a href="${up}ramadan/">رمضان</a>
       <a href="${up}privacy.html">سياسة الخصوصية</a>
     </div>
-    <p class="copy">© 2026 ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
+    <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
 </footer>`;
 
