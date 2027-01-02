@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = 'https://shalfabyte.github.io/Qibla-Muslim';
+const CANON = 'https://shalfabyte.github.io/mawaqit';
 const ASSET_V = '4';
 const DL_URL = 'https://github.com/shalfabyte/Qibla-Muslim/releases/latest/download/com.shalfabyte.qiblamuslim';
 /* شريط تحميل التطبيق: سطر واحد وزر واحد، أعلى كل صفحة وفي آخرها */
@@ -126,7 +127,7 @@ function page(c) {
 <meta name="description" content="${desc}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#05060a">
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${CANON}/prayer/${c.slug}/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M22 8a9 9 0 1 0 0 16 8 8 0 1 1 0-16z' fill='%23e8cd85'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
@@ -228,6 +229,9 @@ ${ctaEnd()}
       <a href="../../privacy.html">سياسة الخصوصية</a>
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
       <a href="https://github.com/shalfabyte/Qibla-Muslim">المستودع على جيت هاب</a>
+    
+      <a href="https://t.me/shalfa_byte" rel="noopener">تلجرام</a>
+      <a href="https://www.youtube.com/@shalfa_byte" rel="noopener">يوتيوب</a>
     </div>
     <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
@@ -311,6 +315,9 @@ ${ctaEnd()}
       <a href="../privacy.html">سياسة الخصوصية</a>
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
       <a href="https://github.com/shalfabyte/Qibla-Muslim">المستودع على جيت هاب</a>
+    
+      <a href="https://t.me/shalfa_byte" rel="noopener">تلجرام</a>
+      <a href="https://www.youtube.com/@shalfa_byte" rel="noopener">يوتيوب</a>
     </div>
     <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
@@ -350,7 +357,24 @@ function ymdInTZ(date) {
 const CUR = ymdInTZ(new Date());
 const CUR_KEY = `${CUR.y}-${CUR.m}-${CUR.d}`;
 const addMonths = (y, m, n) => { const i = y * 12 + (m - 1) + n; return { y: Math.floor(i / 12), m: (i % 12) + 1 }; };
-const WINDOW = Array.from({ length: MONTHS_AHEAD }, (_, i) => addMonths(CUR.y, CUR.m, i));
+let WINDOW = Array.from({ length: MONTHS_AHEAD }, (_, i) => addMonths(CUR.y, CUR.m, i));
+/* النافذة تبدأ من أقدم شهر منشور فعلاً، فما نُشر لا يسقط من الشرائح */
+try {
+  const first = path.join(OUT, CITIES[0].slug);
+  if (fs.existsSync(first)) {
+    const pub = fs.readdirSync(first).filter(n => /^\d{4}-\d{2}$/.test(n)).sort();
+    if (pub.length) {
+      const [py, pm] = pub[0].split('-').map(Number);
+      const [ly, lm] = pub[pub.length - 1].split('-').map(Number);
+      const startIdx = Math.min(py * 12 + (pm - 1), CUR.y * 12 + (CUR.m - 1));
+      const endIdx = Math.max(ly * 12 + (lm - 1), CUR.y * 12 + (CUR.m - 1) + MONTHS_AHEAD - 1);
+      WINDOW = Array.from({ length: endIdx - startIdx + 1 }, (_, i) => {
+        const j = startIdx + i;
+        return { y: Math.floor(j / 12), m: (j % 12) + 1 };
+      });
+    }
+  }
+} catch (e) {}
 const WIN_YEARS = [...new Set(WINDOW.map(w => w.y))];
 const ymKey = (y, m) => `${y}-${String(m).padStart(2, '0')}`;
 const WINSET = new Set(WINDOW.map(w => ymKey(w.y, w.m)));
@@ -473,6 +497,9 @@ ${ctaEnd()}
       <a href="${root}events/">المناسبات</a>
       <a href="${root}privacy.html">سياسة الخصوصية</a>
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
+    
+      <a href="https://t.me/shalfa_byte" rel="noopener">تلجرام</a>
+      <a href="https://www.youtube.com/@shalfa_byte" rel="noopener">يوتيوب</a>
     </div>
     <p class="copy">© ${new Date().getFullYear()} ShalfaByte — قبلة المسلم. صُنع لخدمة المسلمين.</p>
   </div>
@@ -956,7 +983,7 @@ urls.push(...CITIES.map(c => `${SITE}/prayer/${c.slug}/`));
 let monthCount = 0, yearCount = 0;
 for (const c of CITIES) {
   fs.mkdirSync(path.join(OUT, c.slug), { recursive: true });
-  fs.writeFileSync(path.join(OUT, c.slug, 'index.html'), page(c));
+  fs.writeFileSync(path.join(OUT, c.slug, 'index.html'), page(c) + '\n');
   for (const w of WINDOW) {
     const dir = path.join(OUT, c.slug, ymKey(w.y, w.m));
     fs.mkdirSync(dir, { recursive: true });
@@ -983,16 +1010,4 @@ for (const c of CITIES) {
   urls.push(`${SITE}/ramadan/1448/${c.slug}/`);
 }
 
-/* شيل مجلدات الشهور/السنين اللي بقت بره النافذة */
-const keep = new Set([...WINDOW.map(w => ymKey(w.y, w.m)), ...WIN_YEARS.map(String)]);
-for (const c of CITIES) {
-  const dir = path.join(OUT, c.slug);
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory() && /^\d{4}(-\d{2})?$/.test(e.name) && !keep.has(e.name)) {
-      fs.rmSync(path.join(dir, e.name), { recursive: true, force: true });
-    }
-  }
-}
-
-fs.writeFileSync(path.join(DOCS, 'sitemap.xml'), sitemap(urls));
-console.log(`cities=${CITIES.length} months=${monthCount} years=${yearCount} ramadan=${CITIES.length + 1} urls=${urls.length} window=${ymKey(WINDOW[0].y, WINDOW[0].m)}..${ymKey(WINDOW[WINDOW.length - 1].y, WINDOW[WINDOW.length - 1].m)}`);
+/* لا نحذف شهوراً منشورة: المولد يضيف الجديد فقط ويحتفظ بما هو موجود */
